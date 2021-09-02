@@ -1,6 +1,6 @@
 # Apple privacy survey
 2020년 12월 8일부터 App Store에 앱을 게시할 때 앱에서 사용자에 대한 데이터를 수집하는 방법에 관련된 질문에 대해 답변해야 합니다.<br>
-다음은 Bidmad 및 Bidmad와 연동된 Ad Network에수 수집하는 유형의 데이터를 표입니다.
+다음은 Bidmad 및 Bidmad와 연동된 Ad Network에서 수집하는 유형의 데이터를 표입니다.
 -------
 # Bidmad privacy survey
 <table>
