@@ -33,7 +33,15 @@ interstitial->OnShowDelegate.BindDynamic(this, &ACppTestBlock::OnInterstitialSho
 interstitial->OnFailDelegate.BindDynamic(this, &ACppTestBlock::OnInterstitialFailAd);
 interstitial->OnCloseDelegate.BindDynamic(this, &ACppTestBlock::OnInterstitialCloseAd);
 
-////3. Callback Definition(Option)
+////3. Ad Load
+interstitial->Load();
+
+////4. Ad Show
+if(interstitial->IsLoaded()){
+    interstitial->Show();
+}
+
+////5. Callback Definition(Option)
 void ACppTestBlock::OnInterstitialLoadAd(const FString& zoneId){
 }
 
@@ -87,7 +95,15 @@ reward->OnCloseDelegate.BindDynamic(this, &ACppTestBlock::OnRewardCloseAd);
 reward->OnCompleteDelegate.BindDynamic(this, &ACppTestBlock::OnRewardComplete);
 reward->OnSkipDelegate.BindDynamic(this, &ACppTestBlock::OnRewardSkip);
 
-////3. Callback Definition(Option)
+////3. Ad Load
+reward->Load();
+
+////4. Ad Show
+if(reward->IsLoaded()){
+    reward->Show();
+}
+
+////5. Callback Definition(Option)
 void ACppTestBlock::OnRewardLoadAd(const FString& zoneId){
 }
 
