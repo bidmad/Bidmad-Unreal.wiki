@@ -8,7 +8,7 @@
 #include "InterstitialInterface.h"
 
 ////2. interstitial class & callback declare
-UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+UPROPERTY()
 class UInterstitialInterface* interstitial;
 
 UFUNCTION()
@@ -56,7 +56,7 @@ void ACppTestBlock::OnInterstitialCloseAd(const FString& zoneId){
 #include "RewardInterface.h"
 
 ////2. reward class & callback declare
-UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+UPROPERTY()
 class URewardInterface* reward;
 
 UFUNCTION()
