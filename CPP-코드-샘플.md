@@ -1,5 +1,54 @@
 # BidmadPlugin C++ 코드 샘플
 
+## InitializeSdk 샘플
+- Class.h File
+```
+////1. include header file
+#include "CommonInterface.h"
+
+////2. declare the common interface and function
+UPROPERTY()
+class UCommonInterface* CommonInterface;
+​
+UFUNCTION()
+void OnSdkInitialized(bool bIsInitialized);
+```
+
+- Class.cpp File
+```
+CommonInterface = NewObject<UCommonInterface>();
+
+FString AndroidAppKey = "your_android_app_key";
+FString IosAppKey = "your_ios_app_key";
+
+CommonInterface->InitializeSdkCallback.BindDynamic(this, &Class::OnSdkInitialized);
+CommonInterface->InitializeSdkWithCallback(AndroidAppKey, IosAppKey);
+
+void Class::OnSdkInitialized(bool bIsInitialized)
+{
+    if (bIsInitialized)
+    {
+        UE_LOG(LogTemp, Warning, TEXT("The SDK is successfully initialized"));
+        // You can now load ads.
+    }
+    else
+    {
+        UE_LOG(LogTemp, Warning, TEXT("The SDK is not initialized"));
+        // You cannot load ads. Please check your app key.
+    }
+}
+```
+
+- 콜백 없이 initializeSdk 메소드를 호출하려면 다음 API를 사용하십시오.
+```
+CommonInterface = NewObject<UCommonInterface>();
+
+FString AndroidAppKey = "your_android_app_key";
+FString IosAppKey = "your_ios_app_key";
+
+CommonInterface->InitializeSdk(AndroidAppKey, IosAppKey);
+```
+
 ## 전면 샘플
 
 - Class.h File
@@ -16,7 +65,7 @@ void OnInterstitialLoadAd(const FString& zoneId);
 UFUNCTION()
 void OnInterstitialShowAd(const FString& zoneId);
 UFUNCTION()
-void OnInterstitialFailAd(const FString& zoneId);
+void OnInterstitialFailAd(const FString& zoneId, const FString& errorReason);
 UFUNCTION()
 void OnInterstitialCloseAd(const FString& zoneId);
 ```
@@ -48,7 +97,7 @@ void ACppTestBlock::OnInterstitialLoadAd(const FString& zoneId){
 void ACppTestBlock::OnInterstitialShowAd(const FString& zoneId){
 }
 
-void ACppTestBlock::OnInterstitialFailAd(const FString& zoneId){
+void ACppTestBlock::OnInterstitialFailAd(const FString& zoneId, const FString& errorReason){
 }
 
 void ACppTestBlock::OnInterstitialCloseAd(const FString& zoneId){
@@ -72,7 +121,7 @@ void OnRewardLoadAd(const FString& zoneId);
 UFUNCTION()
 void OnRewardShowAd(const FString& zoneId);
 UFUNCTION()
-void OnRewardFailAd(const FString& zoneId);
+void OnRewardFailAd(const FString& zoneId, const FString& errorReason);
 UFUNCTION()
 void OnRewardCloseAd(const FString& zoneId);
 UFUNCTION()
@@ -110,7 +159,7 @@ void ACppTestBlock::OnRewardLoadAd(const FString& zoneId){
 void ACppTestBlock::OnRewardShowAd(const FString& zoneId){
 }
 
-void ACppTestBlock::OnRewardFailAd(const FString& zoneId){
+void ACppTestBlock::OnRewardFailAd(const FString& zoneId, const FString& errorReason){
 }
 
 void ACppTestBlock::OnRewardCloseAd(const FString& zoneId){
