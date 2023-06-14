@@ -77,10 +77,10 @@ interstitial = NewObject<UInterstitialInterface>();
 interstitial->InitInterstitial("Android ZoneId", "iOS ZoneId");
 
 ////2. Callback Setting(Option)
-interstitial->OnLoadDelegate.BindDynamic(this, &ACppTestBlock::OnInterstitialLoadAd);
-interstitial->OnShowDelegate.BindDynamic(this, &ACppTestBlock::OnInterstitialShowAd);
-interstitial->OnFailDelegate.BindDynamic(this, &ACppTestBlock::OnInterstitialFailAd);
-interstitial->OnCloseDelegate.BindDynamic(this, &ACppTestBlock::OnInterstitialCloseAd);
+interstitial->OnLoadDelegate.BindDynamic(this, &Class::OnInterstitialLoadAd);
+interstitial->OnShowDelegate.BindDynamic(this, &Class::OnInterstitialShowAd);
+interstitial->OnFailDelegate.BindDynamic(this, &Class::OnInterstitialFailAd);
+interstitial->OnCloseDelegate.BindDynamic(this, &Class::OnInterstitialCloseAd);
 
 ////3. Ad Load
 interstitial->Load();
@@ -137,12 +137,12 @@ reward = NewObject<URewardInterface>();
 reward->InitReward("Android ZoneId", "iOS ZoneId");
 
 ////2. Callback Setting(Option)
-reward->OnLoadDelegate.BindDynamic(this, &ACppTestBlock::OnRewardLoadAd);
-reward->OnShowDelegate.BindDynamic(this, &ACppTestBlock::OnRewardShowAd);
-reward->OnFailDelegate.BindDynamic(this, &ACppTestBlock::OnRewardFailAd);
-reward->OnCloseDelegate.BindDynamic(this, &ACppTestBlock::OnRewardCloseAd);
-reward->OnCompleteDelegate.BindDynamic(this, &ACppTestBlock::OnRewardComplete);
-reward->OnSkipDelegate.BindDynamic(this, &ACppTestBlock::OnRewardSkip);
+reward->OnLoadDelegate.BindDynamic(this, &Class::OnRewardLoadAd);
+reward->OnShowDelegate.BindDynamic(this, &Class::OnRewardShowAd);
+reward->OnFailDelegate.BindDynamic(this, &Class::OnRewardFailAd);
+reward->OnCloseDelegate.BindDynamic(this, &Class::OnRewardCloseAd);
+reward->OnCompleteDelegate.BindDynamic(this, &Class::OnRewardComplete);
+reward->OnSkipDelegate.BindDynamic(this, &Class::OnRewardSkip);
 
 ////3. Ad Load
 reward->Load();
