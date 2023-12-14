@@ -10,9 +10,11 @@ Bidmad와 연동된 AdNetwork SDK에서 제공하는 GDPR(EU 온라인 개인정
 
 ### **Google GDPR Interface**
 
-Google에서는 Funding Choices 플랫폼을 통해 사용자 동의 팝업을 설정하고 UMP SDK를 통해 사용자에게 노출 시킵니다.Google GDPR Interface는 Google(Admob / Admanager)에서 제공하는 UMP SDK에 대한 Wrapper Interface 입니다.Bidmad 이전에 UMP SDK를 통해 Google GDPR을 적용하였다면, Bidmad에서 제공하는 Interface로 변경하여 작업을 하지 않아도 괜찮습니다.
+Google에서는 동의 관리 솔루션으로 User Messaging Platform을 제공하고 있으며, 이 솔루션을 통해 사용자 동의 팝업을 설정하고 사용자에게 동의를 받아 관리할 수 있습니다.<br>
+Bidmad에서 제공하는 Google GDPR Interface는 UMP SDK에 대한 Wrapper Interface 입니다.<br>
+Bidmad 이전에 UMP SDK를 통해 Google GDPR을 적용하였다면, Bidmad에서 제공하는 Interface로 변경하여 작업을 하지 않아도 괜찮습니다.<br>
 
-Funding Choices에서 사용자 동의 팝업 양식 생성 후 아래 사용법에 따라 사용자 동의 요청을 수행하세요.
+Admob 대시보드 [개인정보보호 및 메시지] > [동의 관리 솔루션 - 유렵 규졍]에서 GDPR 동의 팝업 양식 생성 후 아래 사용법에 따라 사용자 동의 요청을 수행하세요.
 
 ### 초기 **GDPR 인터페이스 세팅**
 
