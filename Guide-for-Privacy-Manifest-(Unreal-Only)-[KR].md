@@ -12,38 +12,38 @@
 
 1. 개인정보 매니페스트 파일 템플릿을 다운로드합니다. 이 파일은 BidmadSDK 및 종속 광고 네트워크의 API 사용만을 다룹니다. 사용하시는 앱의 API 사용 또는 SDK · 플러그인 사용에 따라 추가 설명이 필요할 수 있습니다. 이러한 경우에는 다운로드한 파일을 추가 설명을 포함하도록 수정해주세요.
 
-[개인정보 매니페스트 파일 링크](https://drive.google.com/file/d/1ptpg6ant4BISVG39dBNFRaFY-EEnV1jH/view?usp=sharing)
+    [개인정보 매니페스트 파일 링크](https://drive.google.com/file/d/1ptpg6ant4BISVG39dBNFRaFY-EEnV1jH/view?usp=sharing)
 
 2. Unreal Engine Source 폴더에서 IOS.Automation.sln 프로젝트 파일을 찾습니다. 소스 폴더는 일반적으로 다음 경로에 위치할 수 있습니다: /Users/Shared/Epic Games/UE_4.27/Engine/Source/Programs/AutomationTool/IOS/IOS.Automation.sln
 
-![IOS 자동화 프로젝트 찾기](https://i.imgur.com/JtwCuU7.png)
+    ![IOS 자동화 프로젝트 찾기](https://i.imgur.com/JtwCuU7.png)
 
 3. VS Code 또는 Visual Studio를 사용하여 IOS.Automation.sln 프로젝트를 열고 IOSPlatform.Automation.cs 파일을 엽니다.
 
-![IOS 플랫폼 자동화 코드 열기](https://i.imgur.com/uaNyyMi.png)
+    ![IOS 플랫폼 자동화 코드 열기](https://i.imgur.com/uaNyyMi.png)
 
 4. IOSPlatform.Automation.cs 파일 내에서 "GetFilesToDeployOrStage(~)" 메서드를 찾습니다. 그리고 메서드 내에서 "// copy the icons from the game (may stomp the engine copies)" 주석을 찾으세요.
 
-![코드블록 위치](https://i.imgur.com/QzF5Y8P.png)
+    ![코드블록 위치](https://i.imgur.com/QzF5Y8P.png)
 
 5. 찾은 코드 블록 안에 다음 코드를 배치합니다.
 
-````
-// Privacy manifest
-DirectoryReference PrivacyDataPath = DirectoryReference.Combine(SC.ProjectRoot, "Build", PlatformName);
-FileReference PrivacyManifestFile = FileReference.Combine(PrivacyDataPath, "PrivacyInfo.xcprivacy");
-if (File.Exists(PrivacyManifestFile.FullName.Replace("\\", "/")))
-{
-    SC.StageFile(StagedFileType.SystemNonUFS, PrivacyManifestFile, new StagedFileReference("PrivacyInfo.xcprivacy"));
-}
-````
+    ````
+    // Privacy manifest
+    DirectoryReference PrivacyDataPath = DirectoryReference.Combine(SC.ProjectRoot, "Build", PlatformName);
+    FileReference PrivacyManifestFile = FileReference.Combine(PrivacyDataPath, "PrivacyInfo.xcprivacy");
+    if (File.Exists(PrivacyManifestFile.FullName.Replace("\\", "/")))
+    {
+        SC.StageFile(StagedFileType.SystemNonUFS, PrivacyManifestFile, new StagedFileReference("PrivacyInfo.xcprivacy"));
+    }
+    ````
 
 6. 결과 코드는 다음 이미지와 같습니다. IOS Automation 프로젝트를 빌드해, 변경된 코드가 적용될 수 있도록 하세요.
 
-![최종 코드 보기](https://i.imgur.com/3Zn5Uom.png)
+    ![최종 코드 보기](https://i.imgur.com/3Zn5Uom.png)
 
 7. Unreal Engine 게임 프로젝트 폴더로 돌아갑니다. Build → IOS 폴더로 이동합니다. 해당 폴더가 없으면 폴더를 만드세요. 그리고 다운로드한 개인 정보 매니페스트 파일(PrivacyInfo.xcprivacy)을 Build/IOS 폴더에 넣습니다. 결과 폴더 구조는 다음 이미지와 같습니다.
 
-![개인정보 매니페스트 파일 위치](https://i.imgur.com/RktRwfD.png)
+    ![개인정보 매니페스트 파일 위치](https://i.imgur.com/RktRwfD.png)
 
 **완료 되었습니다! 이제 애플리케이션을 빌드할 때 앱에 개인정보 매니페스트 파일이 포함됩니다.**
