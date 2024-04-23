@@ -1,4 +1,4 @@
-# Guide for Privacy Manifest For Unreal [EN]
+# Guide for Privacy Manifest (Unreal Only) [EN]
 
 Beginning of May 1, Apple will be enforcing developers to integrate Privacy Manifest into their applications to allow better understanding of privacy specifics by the App Store users. [Privacy updates for App Store submissions](https://developer.apple.com/news/?id=3d8a9yyh)
 

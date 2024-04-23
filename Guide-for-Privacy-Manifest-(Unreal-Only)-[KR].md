@@ -1,4 +1,4 @@
-# Guide for Privacy Manifest For Unreal [KR]
+# Guide for Privacy Manifest (Unreal Only) [KR]
 
 5월 1일부터 Apple은 App Store 사용자가 개인 정보 보호 디테일을 더 잘 이해할 수 있도록 앱의 개인정보 보호 매니페스트 적용을 강제할 예정입니다. 참고: [App Store 제출에 대한 개인정보 보호 업데이트](https://developer.apple.com/news/?id=3d8a9yyh)
 
