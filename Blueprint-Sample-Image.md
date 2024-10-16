@@ -3,7 +3,7 @@
 ## SDK Initialization Sample Image
 
 ### 1. Calling InitializeSdk method and receiving callback, indicating the init status
-![SDKInit](https://i.imgur.com/gboXzkq.jpg)<br>
+![SDKInit](https://i.imgur.com/iyFbH2n.png)<br>
 
 ## Interstitial Sample Image
 
