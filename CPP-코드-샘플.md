@@ -18,11 +18,11 @@ void OnSdkInitialized(bool bIsInitialized);
 ```
 CommonInterface = NewObject<UCommonInterface>();
 
-FString AndroidAppKey = "your_android_app_key";
-FString IosAppKey = "your_ios_app_key";
+FString AndroidAppDomain = "your_android_app_domain";
+FString IosAppDomain = "your_ios_app_domain";
 
 CommonInterface->InitializeSdkCallback.BindDynamic(this, &Class::OnSdkInitialized);
-CommonInterface->InitializeSdkWithCallback(AndroidAppKey, IosAppKey);
+CommonInterface->InitializeSdkWithCallback(AndroidAppDomain, IosAppDomain);
 
 void Class::OnSdkInitialized(bool bIsInitialized)
 {
@@ -34,7 +34,7 @@ void Class::OnSdkInitialized(bool bIsInitialized)
     else
     {
         UE_LOG(LogTemp, Warning, TEXT("The SDK is not initialized"));
-        // You cannot load ads. Please check your app key.
+        // You cannot load ads. Please check your app domain.
     }
 }
 ```
@@ -43,10 +43,10 @@ void Class::OnSdkInitialized(bool bIsInitialized)
 ```
 CommonInterface = NewObject<UCommonInterface>();
 
-FString AndroidAppKey = "your_android_app_key";
-FString IosAppKey = "your_ios_app_key";
+FString AndroidAppDomain = "your_android_app_domain";
+FString IosAppDomain = "your_ios_app_domain";
 
-CommonInterface->InitializeSdk(AndroidAppKey, IosAppKey);
+CommonInterface->InitializeSdk(AndroidAppDomain, IosAppDomain);
 ```
 
 ## 전면 샘플
